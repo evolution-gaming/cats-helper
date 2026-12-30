@@ -36,8 +36,10 @@ object ToTry {
    * base!
    *
    * @param timeout
-   *   used only for computation after first seen async boundary, covering all computations onwards
-   *   in case there is no async boundary found, timeout is not used
+   *   how long the calling thread waits, counted from the first async boundary. Everything before
+   *   that runs on the calling thread and has no timeout. On timeout, cancellation is requested and
+   *   `Failure(TimeoutException)` is returned at once. Finalizers and uncancelable regions may
+   *   still be running in the background, and may still hold locks or other resources.
    */
   def ioToTry(
     timeout: FiniteDuration,
